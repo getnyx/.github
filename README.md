@@ -1,3 +1,3 @@
-# nyx-sec organization profile
+# getnyx organization profile
 
-The GitHub organization README lives at [`profile/README.md`](profile/README.md).
+The organization README is [`profile/README.md`](profile/README.md).

@@ -1,120 +1,63 @@
 <div align="center">
-  <img src="assets/logo.png" alt="Nyx" width="96" />
+  <img src="assets/nyx-readme-header.png" alt="Nyx" width="560" />
 
-  <h1>Nyx</h1>
-
-  <p><strong>Local security tooling for source review, live testing, and proof you can inspect.</strong></p>
+  <p><strong>A static security scanner that follows untrusted input across your code, with a browser UI that runs on your own machine.</strong></p>
 
   <p>
-    <a href="https://nyxsec.dev">Website</a> |
-    <a href="https://nyxsec.dev/docs/">Docs</a> |
-    <a href="https://nyxsec.dev/scanner">Scanner</a> |
-    <a href="https://nyxsec.dev/agent">Agent</a>
+    <a href="https://nyxsec.dev">Website</a> ·
+    <a href="https://nyxsec.dev/docs/nyx/">Docs</a> ·
+    <a href="https://github.com/getnyx/nyx/releases">Releases</a> ·
+    <a href="https://github.com/getnyx/benchmarks">Benchmarks</a>
   </p>
 </div>
 
-Nyx is a security stack for people who would rather keep the code close. The scanner reads your repository and explains source-to-sink paths. The agent sits above it, runs against a development app you control, and keeps the evidence: requests, responses, traces, run history, and triage.
+Nyx reads a repository, works out where untrusted data enters, and follows it across files to the call where it does harm: a SQL query, a shell command, a file path, an outbound request. Each finding shows that path, so you can check it instead of taking it on trust. Nothing leaves your machine and there is no account.
 
-The goal is simple: less noise, more proof, and no hosted service between your code and your security workflow.
+<p align="center">
+  <img src="assets/nyx-demo.gif" alt="A reviewer follows a request path to readFile, inspects the source and marks the finding as investigating in Nyx" width="820" />
+</p>
 
-## Projects
+## Get started
 
-| [Nyx Scanner](https://github.com/nyx-sec/nyx) | [Nyx Agent](https://github.com/nyx-sec/nyx-agent) |
+Prebuilt binaries for Linux, macOS and Windows are on the [releases page](https://github.com/getnyx/nyx/releases). With cargo-binstall:
+
+```sh
+cargo binstall nyx-scanner
+```
+
+Scan from the terminal, or open the browser UI and review findings there:
+
+```sh
+nyx scan . --no-verify
+nyx serve .          # http://127.0.0.1:9700
+```
+
+In CI, write SARIF for code scanning and fail the build on high-severity findings:
+
+```sh
+nyx scan . --no-verify --format sarif --fail-on HIGH > nyx.sarif
+```
+
+Python, JavaScript, TypeScript, Go, Java, PHP, Ruby and Rust are supported. C and C++ are in preview.
+
+<p align="center">
+  <img src="assets/nyx-overview.png" alt="Nyx overview page with findings by severity and recent scans" width="405" />
+  <img src="assets/nyx-finding-detail.png" alt="A Nyx finding with the source, the sink and the data flow between them" width="405" />
+</p>
+
+## Repositories
+
+| Repository | What it is |
 |---|---|
-| <img src="assets/nyx-readme-header.png" alt="Nyx Scanner" width="420" /> | <img src="assets/nyx-agent-readme-header.png" alt="Nyx Agent" width="420" /> |
-| Deterministic, local-first SAST written in Rust. It parses ten languages with tree-sitter, builds CFG and SSA, runs cross-file taint, ranks findings, and serves a local browser UI for review. | A local pentest workspace around `nyx`. It starts or watches a dev app, maps routes and auth shape, turns scanner signals into candidates, verifies them live, and stores proof in a local product database. |
-| `cargo install nyx-scanner` | Packaging is still moving. Build from source today with `cargo build --workspace`. |
+| [nyx](https://github.com/getnyx/nyx) | The scanner and its browser UI. Rust, GPL-3.0-or-later. |
+| [nyctos](https://github.com/getnyx/nyctos) | Early. Runs Nyx over a repository, then tests a development copy of the app and keeps only the findings it can back with a request and response. AGPL-3.0-or-later. |
+| [benchmarks](https://github.com/getnyx/benchmarks) | The benchmark harness: Nyx and other open-source scanners on the same pinned test suites, scored against each suite's answer key. |
+| [website](https://github.com/getnyx/website) | The website, the benchmark dashboard and the live demo. |
 
-## Scanner
+## Benchmarks
 
-`nyx` is for the first pass through a codebase: fast enough for local use, strict enough for CI, and explicit about how each finding was reached.
+Every published number links to the run that produced it, with the raw findings and the commands to reproduce it. Some of the suites were written by Nyx's authors; results mark those and keep them apart from the independent ones.
 
-<p align="center">
-  <img src="assets/nyx-cli-scan.gif" alt="Nyx CLI scan showing findings with source to sink evidence" width="820" />
-</p>
+## Contact
 
-What it is good at:
-
-- Cross-file source-to-sink taint analysis with per-function summaries.
-- CFG, SSA, abstract interpretation, context-sensitive inlining, and opt-in deeper symbolic paths.
-- SARIF, JSON, and console output for CI.
-- A loopback-only browser UI with findings, scan history, rule views, config editing, explorer, and shared triage state.
-- Rule coverage for SQL injection, XSS, command execution, SSRF, path traversal, deserialization, open redirect, header injection, SSTI, XPath, LDAP, prototype pollution, data exfiltration, auth gaps, state misuse, and more.
-
-<p align="center">
-  <img src="assets/nyx-overview.png" alt="Nyx Scanner local dashboard overview" width="405" />
-  <img src="assets/nyx-finding-detail.png" alt="Nyx Scanner finding detail with source to sink flow evidence" width="405" />
-</p>
-
-## Agent
-
-`nyx-agent` is for the part static scanners do not close on their own: checking whether a lead behaves like a real bug in a running app.
-
-<p align="center">
-  <img src="assets/nyx-agent-demo.gif" alt="Nyx Agent dashboard showing setup, live pentest, verified vulnerabilities, and detail pages" width="820" />
-</p>
-
-What it adds:
-
-- Project and repo inventory for multi-repo products.
-- Launch profiles for build, start, health, seed, login, reset, and stop commands.
-- Route, form, auth, API, role, object, and service context from code and runtime signals.
-- Live verification with request and response evidence, browser traces, replay artifacts, and confidence.
-- Business-logic templates for tenant isolation, object ownership, invite reuse, webhook replay, checkout and entitlement drift, and workflow abuse.
-- A run-scoped attack graph that ties routes, objects, roles, candidates, attempts, verified vulnerabilities, and chains together.
-- Optional model runtimes using BYOK or local adapters. The agent can run with model features disabled, with a local OpenAI-compatible endpoint, or through CLI tools you already installed. Nyx Agent does not include or resell model access.
-
-<p align="center">
-  <img src="assets/nyx-agent-vulnerability-detail.png" alt="Nyx Agent vulnerability detail with evidence, impact, reproduction, and remediation" width="820" />
-</p>
-
-## How the Pieces Fit
-
-```mermaid
-flowchart LR
-    Repo["Repository"] --> Scanner["nyx scanner"]
-    Scanner --> Signals["Findings, flows, SARIF"]
-    Scanner --> LocalUI["Local scanner UI"]
-
-    Repo --> Agent["nyx-agent"]
-    DevApp["Local dev app"] --> Agent
-    Signals --> Agent
-
-    Agent --> Verify["Live verification"]
-    Verify --> Evidence["Requests, responses, traces"]
-    Evidence --> Graph["Attack graph"]
-    Graph --> Review["Dashboard, PR comments, reports"]
-```
-
-## Quick Start
-
-Scanner:
-
-```bash
-cargo install nyx-scanner
-nyx scan --format sarif --fail-on MEDIUM > results.sarif
-nyx serve
-```
-
-Agent:
-
-```bash
-cargo build --workspace
-cargo run --bin nyx-agent -- doctor
-cargo run --bin nyx-agent -- serve
-```
-
-## Notes We Care About
-
-- Local by default: loopback binds, local state, no required account, no source upload.
-- Evidence over volume: a finding should carry the path, code context, and proof level that made it worth showing.
-- Useful in CI: SARIF for scanner runs, JSON reports and PR comments for agent runs.
-- Honest boundaries: some checks are static, some are live, and destructive agent modes are for owned disposable development targets.
-
-## Links
-
-- Site: [nyxsec.dev](https://nyxsec.dev)
-- Scanner docs: [nyxsec.dev/docs/nyx](https://nyxsec.dev/docs/nyx/)
-- Agent docs: [nyxsec.dev/docs/agent](https://nyxsec.dev/docs/agent/)
-- News: [nyxsec.dev/news](https://nyxsec.dev/news/)
-- Commercial support and licensing: [contact@nyxsec.dev](mailto:contact@nyxsec.dev)
+Report a vulnerability privately through the security advisories of the repository it affects, for example [getnyx/nyx](https://github.com/getnyx/nyx/security/advisories/new). Questions about support or licensing go to [contact@getnyx.io](mailto:contact@getnyx.io).
