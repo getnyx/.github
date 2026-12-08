@@ -4,10 +4,11 @@
   <p><strong>A static security scanner that follows untrusted input across your code, with a browser UI that runs on your own machine.</strong></p>
 
   <p>
-    <a href="https://nyxsec.dev">Website</a> ·
-    <a href="https://nyxsec.dev/docs/nyx/">Docs</a> ·
+    <a href="https://getnyx.io">Website</a> ·
+    <a href="https://getnyx.io/docs/nyx">Docs</a> ·
     <a href="https://github.com/getnyx/nyx/releases">Releases</a> ·
-    <a href="https://github.com/getnyx/benchmarks">Benchmarks</a>
+    <a href="https://benchmark.getnyx.io">Benchmarks</a> ·
+    <a href="https://demo.getnyx.io">Live demo</a>
   </p>
 </div>
 
@@ -51,8 +52,8 @@ Python, JavaScript, TypeScript, Go, Java, PHP, Ruby and Rust are supported. C an
 |---|---|
 | [nyx](https://github.com/getnyx/nyx) | The scanner and its browser UI. Rust, GPL-3.0-or-later. |
 | [nyctos](https://github.com/getnyx/nyctos) | Early. Runs Nyx over a repository, then tests a development copy of the app and keeps only the findings it can back with a request and response. AGPL-3.0-or-later. |
-| [benchmarks](https://github.com/getnyx/benchmarks) | The benchmark harness: Nyx and other open-source scanners on the same pinned test suites, scored against each suite's answer key. |
-| [website](https://github.com/getnyx/website) | The website, the benchmark dashboard and the live demo. |
+| [benchmarks](https://github.com/getnyx/benchmarks) | The benchmark harness behind [benchmark.getnyx.io](https://benchmark.getnyx.io): Nyx and other open-source scanners on the same pinned test suites, scored against each suite's answer key. |
+| [website](https://github.com/getnyx/website) | [getnyx.io](https://getnyx.io), [benchmark.getnyx.io](https://benchmark.getnyx.io) and [demo.getnyx.io](https://demo.getnyx.io). |
 
 ## Benchmarks
 
